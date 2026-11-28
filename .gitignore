@@ -1,0 +1,19 @@
+# lab output
+labs/results/
+results/
+*.log
+
+# q / kdb+ databases written by the labs when pointed inside the repo
+labs/health/
+labs/p9/
+labs/p10/
+labs/p12/
+sym
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+__pycache__/
