@@ -96,7 +96,8 @@ p10(){ : "${SEG0:?space-separated segment dirs on socket-0 drives}" "${SEG1:?seg
 p11(){ for g in 0 1; do echo "== -g $g"; q p11_alloc.q -mode cliff -g $g -s 0 -q; done
   if [ -n "${GROW_GB:-}" ]; then
     echo "== grow, --preferred=0";  numactl -N 0 --preferred=0 q p11_alloc.q -mode grow -gb "$GROW_GB" -s 0 -q
-    echo "== grow, -m 0 with -w";   numactl -N 0 -m 0 q p11_alloc.q -mode grow -gb "$GROW_GB" -w "${W:-32768}" -s 0 -q || true
+    echo "== grow, -m 0 with -w";   numactl -N 0 -m 0 q p11_alloc.q -mode grow -gb "$GROW_GB" -w "${W:-32768}" -s 0 -q && rc=0 || rc=$?
+    echo "q exit code: $rc (expected 1 with -w abort; W must be below node 0's free memory, or the OS refuses first and q reports 'wsfull)"
   fi; }
 
 p12(){ DIR=${DIR:-/data/p12}
